@@ -21,6 +21,9 @@ import {
   Zap,
 } from "lucide-react";
 import "./App.css";
+import TermsPage from "./pages/TermsPage.jsx";
+import PrivacyPage from "./pages/PrivacyPage.jsx";
+import DeleteAccountPage from "./pages/DeleteAccountPage.jsx";
 const features = [
   {
     icon: Eye,
@@ -45,9 +48,9 @@ function App() {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const path = window.location.pathname;
-  if (path === "/terms" || path === "/privacy" || path === "/delete-account") {
-    return <InfoPage path={path} />;
-  }
+  if (path === "/terms") return <TermsPage />;
+  if (path === "/privacy") return <PrivacyPage />;
+  if (path === "/delete-account") return <DeleteAccountPage />;
   return (
     <main className={dark ? "site dark" : "site"}>
       <nav className="nav wrap">
@@ -258,6 +261,43 @@ function App() {
           GOOD CONVERSATIONS MOVE BUSINESS <Sparkles size={14} /> GOOD
           CONVERSATIONS MOVE BUSINESS <Sparkles size={14} /> GOOD CONVERSATIONS
           MOVE BUSINESS <Sparkles size={14} />
+        </div>
+      </section>
+      <section className="steps-section wrap" aria-labelledby="steps-title">
+        <div className="section-label">A BETTER CHAT IN THREE STEPS</div>
+        <div className="steps-heading">
+          <h2 id="steps-title">
+            From hello to <em>handled.</em>
+          </h2>
+          <p>Everything your team needs to make the next conversation count.</p>
+        </div>
+        <div className="steps-grid">
+          <article className="step-card">
+            <span className="step-number">01</span>
+            <MessageCircle size={23} />
+            <h3>Meet them there</h3>
+            <p>
+              Give visitors a friendly way to reach a real person from any page.
+            </p>
+          </article>
+          <article className="step-card">
+            <span className="step-number">02</span>
+            <Eye size={23} />
+            <h3>Get the context</h3>
+            <p>
+              See what they need and where they are in their journey before you
+              reply.
+            </p>
+          </article>
+          <article className="step-card">
+            <span className="step-number">03</span>
+            <Sparkles size={23} />
+            <h3>Make it personal</h3>
+            <p>
+              Pick up the conversation with a thoughtful answer that moves
+              things forward.
+            </p>
+          </article>
         </div>
       </section>
       <section className="intro wrap" id="why">
@@ -473,365 +513,6 @@ function StoreBadges({ compact = false }) {
         </span>
       </a>
     </div>
-  );
-}
-function InfoPage({ path }) {
-  const [submitted, setSubmitted] = useState(false);
-  const isDelete = path === "/delete-account";
-  const isPrivacy = path === "/privacy";
-  const title = isDelete
-    ? "Request account deletion"
-    : isPrivacy
-      ? "Privacy policy"
-      : "Terms of service";
-  return (
-    <main className="site dark info-site">
-      <nav className="nav wrap">
-        <a className="brand" href="/">
-          <span className="brand-mark">
-            <MessageCircle size={18} strokeWidth={2.5} />
-          </span>
-          <span>
-            cruise<span className="brand-light">chat</span>
-          </span>
-        </a>
-        <a className="button button-small" href="/">
-          Back to home <ArrowUpRight size={15} />
-        </a>
-      </nav>
-      <article className="info-content wrap">
-        <div className="section-label">
-          CRUISE CHAT / {isDelete ? "ACCOUNT SUPPORT" : "LEGAL"}
-        </div>
-        <h1>{title}</h1>
-        {isDelete ? (
-          <>
-            <p className="info-lede">
-              Use this form to ask us to delete your Cruise Chat account. We’ll
-              review your request and contact you at the account email.
-            </p>
-            <div className="approval-note">
-              <b>Deletion timeline</b>
-              <p>
-                After a supervisor approves your request, your account will be
-                deleted within 30 days. We may contact you if we need to verify
-                your request.
-              </p>
-            </div>
-            {submitted ? (
-              <div className="form-notice">
-                <b>Request prepared</b>
-                <p>
-                  This page is not connected to a request service yet, so your
-                  information was not sent or saved. Contact{" "}
-                  <a href="mailto:support@cruisechat.com">
-                    support@cruisechat.com
-                  </a>{" "}
-                  to submit your request securely.
-                </p>
-              </div>
-            ) : (
-              <form
-                className="delete-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-              >
-                <label>
-                  Account email
-                  <input
-                    required
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@company.com"
-                  />
-                </label>
-                <label>
-                  Account password
-                  <input
-                    required
-                    type="password"
-                    autoComplete="current-password"
-                    placeholder="Your current password"
-                  />
-                </label>
-                <label>
-                  Company name
-                  <input
-                    required
-                    type="text"
-                    autoComplete="organization"
-                    placeholder="Company name"
-                  />
-                </label>
-                <label>
-                  Reason for leaving
-                  <textarea
-                    required
-                    rows="4"
-                    placeholder="Tell us why you’re requesting deletion"
-                  />
-                </label>
-                <p className="form-hint">
-                  This page does not transmit credentials. For security, submit
-                  deletion requests by contacting support until a secure request
-                  service is connected.
-                </p>
-                <button className="button" type="submit">
-                  Review deletion request <ArrowUpRight size={15} />
-                </button>
-              </form>
-            )}
-          </>
-        ) : isPrivacy ? (
-          <>
-            <p className="info-lede">
-              This policy describes how Cruise Chat collects, uses, stores, and
-              shares information when you visit our website or use our live chat
-              service. It applies to account holders, team members, website
-              visitors who chat with a business using Cruise Chat, and people
-              who contact our support team.
-            </p>
-            <h2>Information we collect</h2>
-            <p>
-              We collect information you provide directly, such as your name,
-              email address, company details, account credentials, profile
-              information, support requests, and the content of messages you
-              send through the service. If you are a visitor chatting with one
-              of our customers, your messages and information you choose to
-              share may be processed to deliver that conversation.
-            </p>
-            <p>
-              When you use the website or service, we and our service providers
-              may automatically receive basic technical and usage information,
-              such as device and browser details, log data, approximate network
-              information, pages or features used, and timestamps. The service
-              may use cookies or similar technologies for essential
-              functionality, security, preferences, and usage measurement.
-            </p>
-            <h2>How we use information</h2>
-            <p>
-              We use information to create and administer accounts, provide live
-              chat and messaging features, route conversations to the right
-              team, display conversation history, respond to support requests,
-              maintain and improve the service, diagnose errors, prevent fraud
-              or abuse, protect users, and comply with legal obligations. We may
-              also use service announcements to share important operational or
-              security notices.
-            </p>
-            <h2>Live chat and customer conversations</h2>
-            <p>
-              Cruise Chat processes conversation content so that messages can be
-              delivered, displayed, and managed by the account using the
-              service. If you are a visitor chatting with a business, that
-              business controls its own use of the conversation and may have a
-              separate privacy policy. Please avoid sending passwords, payment
-              card details, health information, or other sensitive information
-              in chat unless the business specifically provides a secure method
-              for it.
-            </p>
-            <h2>How we share information</h2>
-            <p>
-              We may share information with service providers that help us host,
-              secure, operate, and support Cruise Chat. They are permitted to
-              process information for these services under appropriate
-              instructions. We may also disclose information when required by
-              law, to protect the rights and safety of users or the service, or
-              as part of a business transfer such as a merger or acquisition. We
-              do not sell personal information.
-            </p>
-            <h2>Security</h2>
-            <p>
-              We use reasonable technical and organizational measures designed
-              to protect information. No online service or method of
-              transmission can be guaranteed completely secure. You are
-              responsible for keeping your login credentials confidential and
-              for promptly contacting us if you believe an account has been
-              accessed without permission.
-            </p>
-            <h2>Retention and account deletion</h2>
-            <p>
-              We retain information for as long as reasonably necessary to
-              provide the service, maintain business records, resolve disputes,
-              enforce agreements, and meet legal obligations. Retention periods
-              can differ by information type and account settings. You can
-              request account deletion from our{" "}
-              <a href="/delete-account">account deletion page</a>. After
-              supervisor approval, the account will be deleted within 30 days;
-              some information may be retained where required or permitted by
-              law.
-            </p>
-            <h2>Your choices and rights</h2>
-            <p>
-              Depending on where you live, you may have rights to request access
-              to, correction of, deletion of, or a copy of certain personal
-              information, or to object to or restrict some processing. You may
-              also manage certain account details through the service. Contact
-              us to make a privacy request, and we may need to verify your
-              identity before responding.
-            </p>
-            <h2>Children and international use</h2>
-            <p>
-              Cruise Chat is not directed to children who are not permitted to
-              use online services under the laws that apply to them. If you
-              believe a child has provided personal information inappropriately,
-              contact us. Your information may be processed in countries where
-              we or our service providers operate, subject to applicable
-              safeguards.
-            </p>
-            <h2>Changes and contact</h2>
-            <p>
-              We may update this policy as the service changes. We will post the
-              revised version here and update the date below. For privacy
-              questions or requests, email{" "}
-              <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>
-              .
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="info-lede">
-              These Terms of Service govern your access to and use of Cruise
-              Chat, including our website, live chat tools, messaging features,
-              and related services. By creating an account or using Cruise Chat,
-              you agree to these terms. If you use the service on behalf of a
-              company, you confirm that you have authority to accept them for
-              that company.
-            </p>
-            <h2>Your account</h2>
-            <p>
-              You must provide accurate account information and keep it
-              reasonably up to date. You are responsible for safeguarding your
-              sign-in credentials and for activity that occurs through your
-              account. Notify us promptly at{" "}
-              <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>{" "}
-              if you suspect unauthorized access. We may ask you to verify
-              account ownership before making account changes or responding to
-              support requests.
-            </p>
-            <h2>Using the live chat service</h2>
-            <p>
-              Cruise Chat helps businesses communicate with website visitors and
-              manage conversations. Account owners are responsible for
-              configuring the service, assigning access to team members, setting
-              appropriate permissions, and ensuring their use of conversation
-              information complies with applicable law and their own notices and
-              commitments to visitors. Visitors should understand that the
-              business they contact controls its own use of the chat
-              conversation.
-            </p>
-            <h2>Acceptable use</h2>
-            <p>
-              You may not use Cruise Chat to break the law, infringe another
-              person?s rights, send spam or unsolicited bulk messages,
-              distribute malware, harass or threaten people, impersonate
-              someone, attempt to access accounts or systems without
-              authorization, interfere with service operation, or bypass
-              reasonable security measures. You may not use the service to
-              collect sensitive information in a way that violates applicable
-              requirements. We may investigate suspected misuse and restrict
-              access where reasonably necessary to protect users or the service.
-            </p>
-            <h2>Your content and conversation data</h2>
-            <p>
-              You retain rights to content you submit. You grant Cruise Chat a
-              limited permission to host, process, transmit, display, and back
-              up that content as needed to provide, secure, and support the
-              service. You are responsible for having the rights and permissions
-              needed to submit content and for the accuracy of information you
-              provide. Do not send passwords, payment details, or sensitive
-              personal information in chat unless an approved secure feature is
-              available.
-            </p>
-            <h2>Privacy</h2>
-            <p>
-              Our <a href="/privacy">Privacy Policy</a> explains how we handle
-              information. If you use Cruise Chat for your business, you are
-              responsible for providing any required privacy notices to your
-              visitors and for determining whether you need additional
-              agreements or settings for your use of the service.
-            </p>
-            <h2>Third-party services</h2>
-            <p>
-              The service may connect to or refer to third-party products,
-              websites, or integrations. Those services are operated by their
-              own providers and are subject to their terms and privacy policies.
-              We are not responsible for third-party services, and their
-              availability may change independently of Cruise Chat.
-            </p>
-            <h2>Availability, changes, and suspension</h2>
-            <p>
-              We work to keep Cruise Chat reliable, but we do not guarantee
-              uninterrupted or error-free availability. We may update, improve,
-              suspend, or discontinue features, and may perform maintenance from
-              time to time. We may restrict or suspend access if reasonably
-              needed to address security risks, legal requirements, nonpayment
-              where applicable, or a material breach of these terms.
-            </p>
-            <h2>Fees and service changes</h2>
-            <p>
-              If paid plans or features are offered, the applicable price and
-              billing terms will be presented before purchase and form part of
-              your agreement. Unless required by law or stated at purchase, fees
-              already paid are not refundable. We will provide notice of
-              material changes to paid plans or terms when required.
-            </p>
-            <h2>Disclaimer and limits</h2>
-            <p>
-              To the extent permitted by law, Cruise Chat is provided ?as is?
-              and ?as available,? without warranties that cannot be excluded by
-              law. We do not guarantee that the service will meet every business
-              requirement or that every message will be delivered without delay.
-              To the extent permitted by law, Cruise Chat will not be liable for
-              indirect, incidental, special, consequential, or punitive losses
-              arising from use of the service. Nothing in these terms limits
-              liability that cannot legally be limited.
-            </p>
-            <h2>Term and account deletion</h2>
-            <p>
-              You may stop using the service at any time. You may request
-              account deletion through our{" "}
-              <a href="/delete-account">account deletion page</a>. After
-              supervisor approval, the account will be deleted within 30 days.
-              We may retain limited information where required by law or needed
-              for legitimate recordkeeping, security, or dispute resolution.
-            </p>
-            <h2>Changes to these terms</h2>
-            <p>
-              We may revise these terms as Cruise Chat evolves. Updated terms
-              will be posted on this page with a revised date. If a change
-              materially affects users, we will take reasonable steps to provide
-              notice. Continued use after updated terms take effect means you
-              accept the revised terms, to the extent permitted by law.
-            </p>
-            <h2>Contact</h2>
-            <p>
-              Questions about these terms can be sent to{" "}
-              <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>
-              .
-            </p>
-          </>
-        )}
-        <p className="legal-updated">Last updated: November 16, 2026</p>
-      </article>
-      <footer className="footer wrap">
-        <a className="brand" href="/">
-          <span className="brand-mark">
-            <MessageCircle size={18} strokeWidth={2.5} />
-          </span>
-          <span>
-            cruise<span className="brand-light">chat</span>
-          </span>
-        </a>
-        <div className="footer-legal">
-          <a href="/terms">Terms</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/delete-account">Delete account</a>
-          <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>
-        </div>
-      </footer>
-    </main>
   );
 }
 export default App;
