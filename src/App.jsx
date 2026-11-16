@@ -76,6 +76,9 @@ function App() {
           <a href="#features" onClick={() => setMenuOpen(false)}>
             What you can do
           </a>
+          <a href="#onboarding-title" onClick={() => setMenuOpen(false)}>
+            Getting started
+          </a>
           <a href="#stories" onClick={() => setMenuOpen(false)}>
             For your team
           </a>
@@ -300,6 +303,54 @@ function App() {
           </article>
         </div>
       </section>
+      <section className="product-tour" aria-labelledby="tour-title">
+        <div className="wrap product-tour-inner">
+          <div className="product-copy">
+            <div className="section-label">
+              A CLEAR VIEW OF EVERY CONVERSATION
+            </div>
+            <h2 id="tour-title">
+              Your whole chat operation,
+              <br />
+              <em>in one place.</em>
+            </h2>
+            <p>
+              Keep an eye on visitors, open conversations, and team response
+              times from a dashboard made to help you act quickly.
+            </p>
+            <ul className="tour-points">
+              <li>
+                <Monitor size={17} /> See what is happening across your
+                workspace
+              </li>
+              <li>
+                <Inbox size={17} /> Pick up open conversations without losing
+                context
+              </li>
+              <li>
+                <ChartNoAxesColumn size={17} /> Understand how your team is
+                responding
+              </li>
+            </ul>
+            <a className="button" href="https://v2.cruisethech.chat/">
+              Explore the workspace <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <figure className="product-image-frame">
+            <img
+              src="/cruisechat.png"
+              alt="Cruise Chat monitoring dashboard showing visitors, conversations, and response metrics"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>
+                <i /> LIVE WORKSPACE
+              </span>
+              <span>MONITORING / OVERVIEW</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
       <section className="intro wrap" id="why">
         <div className="section-label">01 / THE GOOD STUFF</div>
         <div className="intro-copy">
@@ -353,6 +404,125 @@ function App() {
                 </a>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+      <section
+        className="onboarding-section wrap"
+        aria-labelledby="onboarding-title"
+      >
+        <div className="section-label">GETTING STARTED</div>
+        <div className="onboarding-heading">
+          <h2 id="onboarding-title">
+            Ready before your next <em>hello.</em>
+          </h2>
+          <p>
+            Go from a fresh workspace to your first live conversation in a few
+            simple steps.
+          </p>
+        </div>
+        <div className="onboarding-grid">
+          <article>
+            <span>01</span>
+            <div>
+              <MessageCircle size={20} />
+              <h3>Create your workspace</h3>
+              <p>
+                Sign in to Cruise Chat and set up the space where your team will
+                manage conversations.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span>02</span>
+            <div>
+              <Settings size={20} />
+              <h3>Set up your chat</h3>
+              <p>
+                Choose how the chat experience should appear and add the details
+                your visitors need.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span>03</span>
+            <div>
+              <Users size={20} />
+              <h3>Bring your team in</h3>
+              <p>
+                Invite the people who answer questions and agree on who is
+                watching the inbox.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span>04</span>
+            <div>
+              <Sparkles size={20} />
+              <h3>Say hello</h3>
+              <p>
+                Keep an eye on visitors, respond with context, and improve as
+                you learn from real chats.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section className="faq-section" aria-labelledby="faq-title">
+        <div className="wrap faq-inner">
+          <div>
+            <div className="section-label">A FEW QUICK ANSWERS</div>
+            <h2 id="faq-title">
+              Good to <em>know.</em>
+            </h2>
+            <p>
+              Something else on your mind?{" "}
+              <a href="mailto:support@cruisechat.com">
+                Talk to our team <ArrowUpRight size={14} />
+              </a>
+            </p>
+          </div>
+          <div className="faq-list">
+            <details>
+              <summary>
+                What is Cruise Chat for?<span>+</span>
+              </summary>
+              <p>
+                Cruise Chat gives businesses a way to see who is visiting,
+                answer questions in real time, and keep conversations organized
+                for the team.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Can more than one person manage chats?<span>+</span>
+              </summary>
+              <p>
+                Yes. Invite teammates to your workspace and coordinate replies
+                from a shared conversation view.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How do I get started?<span>+</span>
+              </summary>
+              <p>
+                Open the Cruise Chat workspace, create or access your account,
+                then configure your chat and invite the people who will respond.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Where can I get help?<span>+</span>
+              </summary>
+              <p>
+                Email{" "}
+                <a href="mailto:support@cruisechat.com">
+                  support@cruisechat.com
+                </a>{" "}
+                and our team can help with your questions.
+              </p>
+            </details>
           </div>
         </div>
       </section>

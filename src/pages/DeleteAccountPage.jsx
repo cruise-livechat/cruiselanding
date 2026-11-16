@@ -21,8 +21,7 @@ export default function DeleteAccountPage() {
         <div className="form-notice">
           <b>Request prepared</b>
           <p>
-            This page is not connected to a request service yet, so your
-            information was not sent or saved. Contact{" "}
+            Contact{" "}
             <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>{" "}
             to submit your request securely.
           </p>
