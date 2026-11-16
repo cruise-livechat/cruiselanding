@@ -1,18 +1,39 @@
 import { useState } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  ChartNoAxesColumn,
+  Clock3,
+  Ellipsis,
+  Eye,
+  HeartHandshake,
+  Inbox,
+  Menu,
+  MessageCircle,
+  Moon,
+  Monitor,
+  Settings,
+  Sparkles,
+  Sun,
+  Users,
+  X,
+  Zap,
+} from "lucide-react";
 import "./App.css";
 const features = [
   {
-    icon: "◉",
+    icon: Eye,
     title: "See the whole story",
     text: "Know who’s on your site, what they’re looking at, and where they need a hand.",
   },
   {
-    icon: "↗",
+    icon: Zap,
     title: "Jump in at the right moment",
     text: "Turn a curious visit into a real conversation with a little well-timed help.",
   },
   {
-    icon: "✳",
+    icon: HeartHandshake,
     title: "Keep every reply human",
     text: "One tidy inbox for your team, with context that makes every answer feel personal.",
   },
@@ -31,7 +52,9 @@ function App() {
     <main className={dark ? "site dark" : "site"}>
       <nav className="nav wrap">
         <a className="brand" href="#top" aria-label="Cruise Chat home">
-          <span className="brand-mark">•••</span>
+          <span className="brand-mark">
+            <MessageCircle size={18} strokeWidth={2.5} />
+          </span>
           <span>
             cruise<span className="brand-light">chat</span>
           </span>
@@ -41,7 +64,7 @@ function App() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
-          {menuOpen ? "×" : "☰"}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
         <div className={menuOpen ? "nav-links open" : "nav-links"}>
           <a href="#why" onClick={() => setMenuOpen(false)}>
@@ -61,7 +84,7 @@ function App() {
             onClick={() => setDark(!dark)}
             aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
           >
-            {dark ? "☀" : "☾"}
+            {dark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <a className="sign-in" href="https://v2.cruisethech.chat/">
             Log in
@@ -70,7 +93,7 @@ function App() {
             className="button button-small"
             href="https://v2.cruisethech.chat/"
           >
-            Get started <span>↗</span>
+            Get started <ArrowUpRight size={15} />
           </a>
         </div>
       </nav>
@@ -90,10 +113,10 @@ function App() {
           </p>
           <div className="hero-actions">
             <a className="button" href="https://v2.cruisethech.chat/">
-              Start a conversation <span>↗</span>
+              Start a conversation <ArrowUpRight size={15} />
             </a>
             <a className="text-link" href="#why">
-              Take a look around <span>↓</span>
+              Take a look around <ArrowDown size={14} />
             </a>
           </div>
           <StoreBadges />
@@ -116,50 +139,77 @@ function App() {
           <div className="dashboard-window">
             <div className="dash-top">
               <div className="dash-brand">
-                <span className="mini-mark">•••</span> Cruisechat
+                <span className="mini-mark">
+                  <MessageCircle size={15} />
+                </span>{" "}
+                Cruisechat
               </div>
               <div className="dash-live">
                 <i /> Monitoring <small>Updated just now</small>
               </div>
-              <div className="dash-dots">•••</div>
+              <div className="dash-dots">
+                <Ellipsis size={17} />
+              </div>
             </div>
             <div className="dash-body">
               <aside className="dash-side">
-                <div className="side-active">▣　Monitoring</div>
-                <div>▱　Inbox</div>
-                <div>♙　Visitors</div>
-                <div>⌁　Reports</div>
-                <div>♧　Agents</div>
-                <div>⚙　Settings</div>
+                <div className="side-active">
+                  <Monitor size={14} /> Monitoring
+                </div>
+                <div>
+                  <Inbox size={14} /> Inbox
+                </div>
+                <div>
+                  <Users size={14} /> Visitors
+                </div>
+                <div>
+                  <ChartNoAxesColumn size={14} /> Reports
+                </div>
+                <div>
+                  <Users size={14} /> Agents
+                </div>
+                <div>
+                  <Settings size={14} /> Settings
+                </div>
               </aside>
               <div className="dash-content">
                 <div className="dash-greeting">
-                  Good morning, Cruise <span>✳</span>
+                  Good morning, Cruise <Sparkles size={14} />
                   <small>Here’s what’s happening across your workspace.</small>
                 </div>
                 <div className="dash-cards">
                   <div className="dash-card">
-                    <div className="card-icon orange">⌁</div>
+                    <div className="card-icon orange">
+                      <MessageCircle size={16} />
+                    </div>
                     <b>
                       Open conversations <strong>(2)</strong>
                     </b>
                     <small>Currently active conversations</small>
-                    <span className="card-arrow">↗</span>
+                    <span className="card-arrow">
+                      <ArrowUpRight size={14} />
+                    </span>
                   </div>
                   <div className="dash-card">
-                    <div className="card-icon blue">♙</div>
+                    <div className="card-icon blue">
+                      <Users size={16} />
+                    </div>
                     <b>Visitors online</b>
                     <small className="big-stat">08</small>
                     <small>Exploring your site right now</small>
                   </div>
                   <div className="dash-card">
-                    <div className="card-icon green">◌</div>
+                    <div className="card-icon green">
+                      <MessageCircle size={16} />
+                    </div>
                     <b>Active chats</b>
                     <small className="big-stat">02</small>
                     <small>0 awaiting a reply</small>
                   </div>
                   <div className="dash-card">
-                    <div className="card-icon purple">◷</div>
+                    <div className="card-icon purple">
+                      <Clock3 size={16} />
+                    </div>
                     <b>First response</b>
                     <small className="big-stat">28s</small>
                     <small>That’s quick.</small>
@@ -177,32 +227,37 @@ function App() {
                   <i /> Usually replies in minutes
                 </small>
               </div>
-              <span className="float-close">•••</span>
+              <span className="float-close">
+                <Ellipsis size={15} />
+              </span>
             </div>
             <div className="float-message">
-              Hey there! 👋
+              Hello there!
               <br />
               What can we help you with today?
             </div>
             <div className="float-reply">
-              I have a quick question… <span>➤</span>
+              I have a quick question… <ArrowUp size={13} />
             </div>
           </div>
           <div className="note-pill">
-            <span>✳</span> A little help goes a long way
+            <Sparkles size={14} /> A little help goes a long way
           </div>
         </div>
         <div className="hero-bottom">
           <span>LESS WAITING, MORE “WOW”</span>
-          <span>Scroll to meet your new favorite tool　↓</span>
+          <span>
+            Scroll to meet your new favorite tool
+            <ArrowDown size={12} />
+          </span>
           <span>MADE FOR REAL PEOPLE</span>
         </div>
       </section>
       <section className="ticker">
         <div>
-          GOOD CONVERSATIONS MOVE BUSINESS <span>✳</span> GOOD CONVERSATIONS
-          MOVE BUSINESS <span>✳</span> GOOD CONVERSATIONS MOVE BUSINESS{" "}
-          <span>✳</span>
+          GOOD CONVERSATIONS MOVE BUSINESS <Sparkles size={14} /> GOOD
+          CONVERSATIONS MOVE BUSINESS <Sparkles size={14} /> GOOD CONVERSATIONS
+          MOVE BUSINESS <Sparkles size={14} />
         </div>
       </section>
       <section className="intro wrap" id="why">
@@ -218,7 +273,7 @@ function App() {
             around. Cruise makes that easy — for them and for you.
           </p>
           <a href="https://v2.cruisethech.chat/" className="under-link">
-            Meet your new inbox <span>↗</span>
+            Meet your new inbox <ArrowUpRight size={14} />
           </a>
         </div>
         <div className="intro-stamp">
@@ -227,7 +282,9 @@ function App() {
             <br />
             FIRST
           </span>
-          <b>✳</b>
+          <b>
+            <Sparkles size={24} />
+          </b>
           <small>ALWAYS</small>
         </div>
       </section>
@@ -243,14 +300,16 @@ function App() {
             {features.map((f, i) => (
               <article className="feature-card" key={f.title}>
                 <span className="feature-num">0{i + 1}</span>
-                <div className="feature-icon">{f.icon}</div>
+                <div className="feature-icon">
+                  <f.icon size={23} strokeWidth={1.7} />
+                </div>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
                 <a
                   href="https://v2.cruisethech.chat/"
                   aria-label={`Explore ${f.title}`}
                 >
-                  ↗
+                  <ArrowUpRight size={16} />
                 </a>
               </article>
             ))}
@@ -268,14 +327,18 @@ function App() {
         </h2>
         <p>Set up your space, invite your team, and be there when it counts.</p>
         <a href="https://v2.cruisethech.chat/" className="button">
-          Let’s get talking <span>↗</span>
+          Let’s get talking <ArrowUpRight size={16} />
         </a>
-        <span className="closing-spark">✳</span>
+        <span className="closing-spark">
+          <Sparkles size={92} strokeWidth={1} />
+        </span>
       </section>
       <footer className="footer wrap">
         <div className="footer-brand">
           <a className="brand" href="#top">
-            <span className="brand-mark">•••</span>
+            <span className="brand-mark">
+              <MessageCircle size={18} strokeWidth={2.5} />
+            </span>
             <span>
               cruise<span className="brand-light">chat</span>
             </span>
@@ -296,10 +359,10 @@ function App() {
         aria-label={chatOpen ? "Close chat" : "Open chat"}
       >
         {chatOpen ? (
-          "×"
+          <X size={20} />
         ) : (
           <>
-            <span>•••</span>
+            <MessageCircle size={23} />
             <small>Say hello</small>
           </>
         )}
@@ -315,12 +378,12 @@ function App() {
               </small>
             </div>
             <button onClick={() => setChatOpen(false)} aria-label="Close chat">
-              ×
+              <X size={18} />
             </button>
           </div>
           {sent ? (
             <div className="sent-state">
-              <span>✳</span>
+              <Sparkles size={24} />
               <b>Message sent!</b>
               <p>Someone from our team will be with you shortly.</p>
               <button
@@ -335,7 +398,7 @@ function App() {
           ) : (
             <>
               <div className="popup-greeting">
-                Hi there 👋
+                Hi there!
                 <br />
                 What can we help you with?
               </div>
@@ -354,7 +417,7 @@ function App() {
                   onClick={() => setSent(true)}
                   aria-label="Send message"
                 >
-                  ➤
+                  <ArrowUp size={15} />
                 </button>
               </div>
             </>
@@ -425,13 +488,15 @@ function InfoPage({ path }) {
     <main className="site dark info-site">
       <nav className="nav wrap">
         <a className="brand" href="/">
-          <span className="brand-mark">•••</span>
+          <span className="brand-mark">
+            <MessageCircle size={18} strokeWidth={2.5} />
+          </span>
           <span>
             cruise<span className="brand-light">chat</span>
           </span>
         </a>
         <a className="button button-small" href="/">
-          Back to home <span>↗</span>
+          Back to home <ArrowUpRight size={15} />
         </a>
       </nav>
       <article className="info-content wrap">
@@ -514,7 +579,7 @@ function InfoPage({ path }) {
                   service is connected.
                 </p>
                 <button className="button" type="submit">
-                  Review deletion request <span>↗</span>
+                  Review deletion request <ArrowUpRight size={15} />
                 </button>
               </form>
             )}
@@ -752,7 +817,9 @@ function InfoPage({ path }) {
       </article>
       <footer className="footer wrap">
         <a className="brand" href="/">
-          <span className="brand-mark">•••</span>
+          <span className="brand-mark">
+            <MessageCircle size={18} strokeWidth={2.5} />
+          </span>
           <span>
             cruise<span className="brand-light">chat</span>
           </span>

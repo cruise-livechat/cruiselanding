@@ -1457,3 +1457,52 @@
     margin-left: auto;
   }
 }
+.dash-side > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dash-side svg {
+  flex: none;
+}
+.dash-dots,
+.float-close {
+  display: flex;
+  align-items: center;
+}
+.dash-greeting > svg {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--orange);
+}
+.card-icon svg {
+  display: block;
+}
+.card-arrow svg {
+  display: block;
+}
+.note-pill > svg {
+  vertical-align: middle;
+  color: var(--orange);
+  margin-right: 4px;
+}
+.feature-icon svg {
+  display: block;
+}
+.feature-card > a svg {
+  display: block;
+}
+.brand-mark svg,
+.mini-mark svg {
+  color: #fff;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+}
+.button svg {
+  flex: none;
+}
+.chat-launcher > svg {
+  margin-bottom: 2px;
+}
