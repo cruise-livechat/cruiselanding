@@ -17,6 +17,18 @@ const slug = (text) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
+function TocList({ sections }) {
+  return (
+    <ol>
+      {sections.map((s) => (
+        <li key={s.id}>
+          <a href={`#${s.id}`}>{s.text}</a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function LegalLayout({
   eyebrow = "Legal",
   title,
@@ -89,15 +101,13 @@ export default function LegalLayout({
       <main className={showToc ? "in legal-body has-toc" : "in legal-body"}>
         {showToc && (
           <aside className="toc">
-            <details open>
+            <nav className="toc-wide" aria-label="On this page">
+              <span className="toc-title">On this page</span>
+              <TocList sections={sections} />
+            </nav>
+            <details className="toc-narrow">
               <summary>On this page</summary>
-              <ol>
-                {sections.map((s) => (
-                  <li key={s.id}>
-                    <a href={`#${s.id}`}>{s.text}</a>
-                  </li>
-                ))}
-              </ol>
+              <TocList sections={sections} />
             </details>
           </aside>
         )}

@@ -2,7 +2,10 @@ import LegalLayout from "./LegalLayout.jsx";
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms of service">
+    <LegalLayout
+      title="Terms of service"
+      intro="The rules for using Cruise Chat, written as plainly as we can."
+    >
       <p className="info-lede">
         These Terms of Service govern your access to and use of Cruise Chat,
         including our website, live chat tools, messaging features, and related
