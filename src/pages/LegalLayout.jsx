@@ -1,15 +1,68 @@
-import { useEffect, useRef } from "react";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { Children, isValidElement, useEffect, useRef } from "react";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  FileText,
+  ShieldCheck,
+  Sparkles,
+  UserX,
+} from "lucide-react";
+import "../App.css";
+import { SiteFooter, SiteNav } from "../components/SiteChrome.jsx";
+import {
+  SUPPORT_EMAIL,
+  useReveal,
+  useStoredTheme,
+} from "../components/site.js";
 
-const LEGAL_LINKS = [
-  ["/terms", "Terms"],
-  ["/privacy", "Privacy"],
-  ["/delete-account", "Delete account"],
+const HOME_LINKS = [
+  ["/#why", "Why Cruise"],
+  ["/#features", "What you can do"],
+  ["/#onboarding-title", "Getting started"],
+  ["/#stories", "For your team"],
 ];
 
-export default function LegalLayout({ eyebrow = "LEGAL", title, children }) {
+const PAGES = [
+  { href: "/terms", label: "Terms", icon: FileText },
+  { href: "/privacy", label: "Privacy", icon: ShieldCheck },
+  { href: "/delete-account", label: "Delete account", icon: UserX },
+];
+
+const slug = (text) =>
+  String(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+/* Split flat <h2>/<p> content into numbered sections; anything before the first h2 is the intro. */
+function splitSections(children) {
+  const intro = [];
+  const sections = [];
+  Children.toArray(children).forEach((child) => {
+    if (isValidElement(child) && child.type === "h2") {
+      const title = child.props.children;
+      sections.push({ id: slug(title), title, body: [] });
+    } else if (sections.length) {
+      sections[sections.length - 1].body.push(child);
+    } else {
+      intro.push(child);
+    }
+  });
+  return { intro, sections };
+}
+
+export default function LegalLayout({
+  eyebrow = "LEGAL",
+  title,
+  accent,
+  updated = "November 16, 2026",
+  children,
+}) {
+  const [dark, toggleTheme] = useStoredTheme();
   const bar = useRef(null);
   const path = window.location.pathname.replace(/\/+$/, "");
+  const { intro, sections } = splitSections(children);
+  useReveal();
 
   // thin bar at the top that fills as you read
   useEffect(() => {
@@ -28,51 +81,95 @@ export default function LegalLayout({ eyebrow = "LEGAL", title, children }) {
   }, []);
 
   return (
-    <main className="site dark info-site">
+    <main className={dark ? "site dark legal-site" : "site legal-site"}>
       <div className="read-progress" aria-hidden="true">
         <span ref={bar} />
       </div>
-      <nav className="nav wrap">
-        <a className="brand" href="/" aria-label="Cruise Chat home">
-          <span className="brand-mark">
-            <MessageCircle size={18} strokeWidth={2.5} />
-          </span>
-          <span>
-            cruise<span className="brand-light">chat</span>
-          </span>
-        </a>
-        <a className="button button-small" href="/">
-          Back to home <ArrowUpRight size={15} />
-        </a>
-      </nav>
-      <article className="info-content wrap">
-        <div className="section-label">CRUISE CHAT / {eyebrow}</div>
-        <h1>{title}</h1>
-        {children}
-        <p className="legal-updated">Last updated: November 16, 2026</p>
-      </article>
-      <footer className="footer wrap">
-        <a className="brand" href="/" aria-label="Cruise Chat home">
-          <span className="brand-mark">
-            <MessageCircle size={18} strokeWidth={2.5} />
-          </span>
-          <span>
-            cruise<span className="brand-light">chat</span>
-          </span>
-        </a>
-        <div className="footer-legal">
-          {LEGAL_LINKS.map(([href, label]) => (
-            <a
-              key={href}
-              href={href}
-              aria-current={path === href ? "page" : undefined}
-            >
-              {label}
-            </a>
-          ))}
-          <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>
+      <SiteNav links={HOME_LINKS} dark={dark} onToggleTheme={toggleTheme} />
+
+      <header className="legal-hero wrap" id="top">
+        <div className="legal-art" aria-hidden="true">
+          <div className="art-orbit orbit-one" />
+          <div className="art-orbit orbit-two" />
+          <div className="sun-shape" />
         </div>
-      </footer>
+        <div className="legal-hero-copy">
+          <div className="eyebrow">
+            <i /> CRUISE CHAT / {eyebrow}
+          </div>
+          <h1>
+            {title} {accent && <em>{accent}</em>}
+          </h1>
+          {sections.length > 0 && intro}
+          <div className="legal-meta">
+            <span className="legal-date">Last updated · {updated}</span>
+            <nav className="legal-tabs" aria-label="Legal pages">
+              {PAGES.map(({ href, label, icon: Icon }) => (
+                <a
+                  key={href}
+                  href={href}
+                  aria-current={path === href ? "page" : undefined}
+                >
+                  <Icon size={14} /> {label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {sections.length > 0 ? (
+        <section className="legal-body wrap">
+          <aside className="legal-toc reveal">
+            <div className="section-label">ON THIS PAGE</div>
+            <ol>
+              {sections.map((s, i) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`}>
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+          <div className="legal-sections">
+            {sections.map((s, i) => (
+              <article className="legal-card reveal" id={s.id} key={s.id}>
+                <span className="legal-num">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h2>{s.title}</h2>
+                  {s.body}
+                </div>
+              </article>
+            ))}
+            <a className="text-link legal-top" href="#top">
+              Back to top <ArrowUp size={14} />
+            </a>
+          </div>
+        </section>
+      ) : (
+        <section className="legal-body single wrap">{children}</section>
+      )}
+
+      <section className="legal-closing wrap reveal">
+        <div>
+          <div className="closing-tag">STILL HAVE A QUESTION?</div>
+          <h2>
+            We’re happy to <em>help.</em>
+          </h2>
+        </div>
+        <a className="button" href={`mailto:${SUPPORT_EMAIL}`}>
+          Talk to our team <ArrowUpRight size={16} />
+        </a>
+        <span className="closing-spark">
+          <Sparkles size={72} strokeWidth={1} />
+        </span>
+      </section>
+
+      <SiteFooter />
     </main>
   );
 }

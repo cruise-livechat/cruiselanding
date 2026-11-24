@@ -9,18 +9,21 @@ import {
   Eye,
   HeartHandshake,
   Inbox,
-  Menu,
   MessageCircle,
-  Moon,
   Monitor,
   Settings,
   Sparkles,
-  Sun,
   Users,
   X,
   Zap,
 } from "lucide-react";
 import "./App.css";
+import { SiteFooter, SiteNav, StoreBadges } from "./components/SiteChrome.jsx";
+import {
+  APP_URL,
+  prefersReducedMotion,
+  useStoredTheme,
+} from "./components/site.js";
 import TermsPage from "./pages/TermsPage.jsx";
 import PrivacyPage from "./pages/PrivacyPage.jsx";
 import DeleteAccountPage from "./pages/DeleteAccountPage.jsx";
@@ -41,6 +44,29 @@ const features = [
     text: "One tidy inbox for your team, with context that makes every answer feel personal.",
   },
 ];
+const ONBOARDING = [
+  {
+    icon: MessageCircle,
+    title: "Create your workspace",
+    text: "Sign in to Cruise Chat and set up the space where your team will manage conversations.",
+  },
+  {
+    icon: Settings,
+    title: "Set up your chat",
+    text: "Choose how the chat experience should appear and add the details your visitors need.",
+  },
+  {
+    icon: Users,
+    title: "Bring your team in",
+    text: "Invite the people who answer questions and agree on who is watching the inbox.",
+  },
+  {
+    icon: Sparkles,
+    title: "Say hello",
+    text: "Keep an eye on visitors, respond with context, and improve as you learn from real chats.",
+  },
+];
+
 const SECTIONS = [
   ["why", "Why Cruise"],
   ["features", "What you can do"],
@@ -49,17 +75,6 @@ const SECTIONS = [
 ];
 const HERO_WORDS = ["momentum.", "timing.", "answers.", "company."];
 const HERO_REPLY = "I have a quick question…";
-
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function readTheme() {
-  try {
-    return localStorage.getItem("cruise-theme") !== "light";
-  } catch {
-    return true;
-  }
-}
 
 function App() {
   const path = window.location.pathname.replace(/\/+$/, "");
@@ -70,33 +85,14 @@ function App() {
 }
 
 function Landing() {
-  const [dark, setDark] = useState(readTheme);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [dark, toggleTheme] = useStoredTheme();
   const [chatOpen, setChatOpen] = useState(false);
   const [chatSeen, setChatSeen] = useState(false);
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [word, setWord] = useState(0);
   const [typed, setTyped] = useState(prefersReducedMotion() ? HERO_REPLY.length : 0);
-
-  // remember the theme between visits
-  useEffect(() => {
-    try {
-      localStorage.setItem("cruise-theme", dark ? "dark" : "light");
-    } catch {
-      /* storage unavailable */
-    }
-  }, [dark]);
-
-  // sticky nav gets a backdrop once the page moves
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // highlight the section in view; reveal sections as they arrive
   useEffect(() => {
@@ -160,13 +156,9 @@ function Landing() {
     };
   }, []);
 
-  // Esc closes the menu and the chat
+  // Esc closes the chat
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key !== "Escape") return;
-      setMenuOpen(false);
-      setChatOpen(false);
-    };
+    const onKey = (e) => e.key === "Escape" && setChatOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -209,58 +201,13 @@ function Landing() {
 
   return (
     <main className={dark ? "site dark" : "site"}>
-      <nav className={scrolled ? "nav wrap scrolled" : "nav wrap"}>
-        <a className="brand" href="#top" aria-label="Cruise Chat home">
-          <span className="brand-mark">
-            <MessageCircle size={18} strokeWidth={2.5} />
-          </span>
-          <span>
-            cruise<span className="brand-light">chat</span>
-          </span>
-        </a>
-        <button
-          className="menu-button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-        <div className={menuOpen ? "nav-links open" : "nav-links"}>
-          {SECTIONS.map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={active === id ? "active" : undefined}
-              aria-current={active === id ? "true" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {label}
-            </a>
-          ))}
-        </div>
-        <div className="nav-actions">
-          <StoreBadges compact />
-          <button
-            className="theme-toggle"
-            onClick={() => setDark(!dark)}
-            aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
-          >
-            <span className="spin-in" key={dark ? "sun" : "moon"}>
-              {dark ? <Sun size={17} /> : <Moon size={17} />}
-            </span>
-          </button>
-          <a className="sign-in" href="https://v2.cruisethech.chat/">
-            Log in
-          </a>
-          <a
-            className="button button-small"
-            href="https://v2.cruisethech.chat/"
-          >
-            Get started <ArrowUpRight size={15} />
-          </a>
-        </div>
-      </nav>
+      <SiteNav
+        links={SECTIONS.map(([id, label]) => [`#${id}`, label, id])}
+        active={active}
+        dark={dark}
+        onToggleTheme={toggleTheme}
+        brandHref="#top"
+      />
       <section className="hero wrap" id="top">
         <div className="hero-copy">
           <div className="eyebrow">
@@ -285,7 +232,7 @@ function Landing() {
             them together, right when it matters.
           </p>
           <div className="hero-actions">
-            <a className="button" href="https://v2.cruisethech.chat/">
+            <a className="button" href={APP_URL}>
               Start a conversation <ArrowUpRight size={15} />
             </a>
             <a className="text-link" href="#why">
@@ -507,7 +454,7 @@ function Landing() {
                 responding
               </li>
             </ul>
-            <a className="button" href="https://v2.cruisethech.chat/">
+            <a className="button" href={APP_URL}>
               Explore the workspace <ArrowUpRight size={16} />
             </a>
           </div>
@@ -538,7 +485,7 @@ function Landing() {
             They want a real person, a useful answer, and a reason to stick
             around. Cruise makes that easy — for them and for you.
           </p>
-          <a href="https://v2.cruisethech.chat/" className="under-link">
+          <a href={APP_URL} className="under-link">
             Meet your new inbox <ArrowUpRight size={14} />
           </a>
         </div>
@@ -572,7 +519,7 @@ function Landing() {
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
                 <a
-                  href="https://v2.cruisethech.chat/"
+                  href={APP_URL}
                   aria-label={`Explore ${f.title}`}
                 >
                   <ArrowUpRight size={16} />
@@ -596,51 +543,22 @@ function Landing() {
             simple steps.
           </p>
         </div>
-        <div className="onboarding-grid">
-          <article>
-            <span>01</span>
-            <div>
-              <MessageCircle size={20} />
-              <h3>Create your workspace</h3>
-              <p>
-                Sign in to Cruise Chat and set up the space where your team will
-                manage conversations.
-              </p>
-            </div>
-          </article>
-          <article>
-            <span>02</span>
-            <div>
-              <Settings size={20} />
-              <h3>Set up your chat</h3>
-              <p>
-                Choose how the chat experience should appear and add the details
-                your visitors need.
-              </p>
-            </div>
-          </article>
-          <article>
-            <span>03</span>
-            <div>
-              <Users size={20} />
-              <h3>Bring your team in</h3>
-              <p>
-                Invite the people who answer questions and agree on who is
-                watching the inbox.
-              </p>
-            </div>
-          </article>
-          <article>
-            <span>04</span>
-            <div>
-              <Sparkles size={20} />
-              <h3>Say hello</h3>
-              <p>
-                Keep an eye on visitors, respond with context, and improve as
-                you learn from real chats.
-              </p>
-            </div>
-          </article>
+        <div className="step-stack">
+          {ONBOARDING.map((step, i) => (
+            <article className="stack-card" key={step.title} style={{ "--i": i }}>
+              <span className="stack-num">0{i + 1}</span>
+              <div className="stack-body">
+                <span className="stack-icon">
+                  <step.icon size={22} />
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+              <span className="stack-tag">
+                Step {i + 1} of {ONBOARDING.length}
+              </span>
+            </article>
+          ))}
         </div>
       </section>
       <section className="faq-section reveal" aria-labelledby="faq-title">
@@ -711,33 +629,14 @@ function Landing() {
           <em>say hello.</em>
         </h2>
         <p>Set up your space, invite your team, and be there when it counts.</p>
-        <a href="https://v2.cruisethech.chat/" className="button">
+        <a href={APP_URL} className="button">
           Let’s get talking <ArrowUpRight size={16} />
         </a>
         <span className="closing-spark">
           <Sparkles size={92} strokeWidth={1} />
         </span>
       </section>
-      <footer className="footer wrap">
-        <div className="footer-brand">
-          <a className="brand" href="#top">
-            <span className="brand-mark">
-              <MessageCircle size={18} strokeWidth={2.5} />
-            </span>
-            <span>
-              cruise<span className="brand-light">chat</span>
-            </span>
-          </a>
-          <StoreBadges compact />
-        </div>
-        <div className="footer-legal">
-          <a href="/terms">Terms</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/delete-account">Delete account</a>
-          <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>
-        </div>
-        <span>Good chats start here. © 2026 Cruise Chat</span>
-      </footer>
+      <SiteFooter brandHref="#top" />
       <button
         className="chat-launcher"
         onClick={toggleChat}
@@ -849,52 +748,4 @@ function CountUp({ to, pad = 0, suffix = "", delay = 1300 }) {
   );
 }
 
-function StoreBadges({ compact = false }) {
-  return (
-    <div className={compact ? "store-badges compact" : "store-badges"}>
-      <a
-        className="store-badge"
-        href="https://apps.apple.com/search?term=Cruise%20Chat"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Search Cruise Chat on the App Store"
-      >
-        <svg viewBox="0 0 20 22" aria-hidden="true">
-          <path
-            fill="currentColor"
-            d="M15.9 11.7c0-2.3 1.9-3.4 2-3.5a4.3 4.3 0 0 0-3.4-1.8c-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.9a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2-.1 1.6-.7 3-.7s1.8.7 3.1.7c1.3 0 2-1.2 2.8-2.4a10 10 0 0 0 1.3-2.7 4 4 0 0 1-2.6-3.5ZM13.6 4.9A4.2 4.2 0 0 0 14.5 2a4.3 4.3 0 0 0-2.7 1.4 4 4 0 0 0-1 2.8 3.6 3.6 0 0 0 2.8-1.3Z"
-          />
-        </svg>
-        <span>
-          <small>Download on the</small>
-          <b>App Store</b>
-        </span>
-      </a>
-      <a
-        className="store-badge"
-        href="https://play.google.com/store/search?q=Cruise%20Chat&c=apps"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Search Cruise Chat on Google Play"
-      >
-        <svg viewBox="0 0 22 24" aria-hidden="true">
-          <path
-            fill="#34a853"
-            d="M2 1.5 13 12 2 22.5c-.5-.3-.8-.8-.8-1.5V3c0-.7.3-1.2.8-1.5Z"
-          />
-          <path fill="#4285f4" d="m14 13 3 3-12 7 9-10Z" />
-          <path
-            fill="#fbbc04"
-            d="m14 11 3-3 4.2 2.5c1 .6 1 1.4 0 2L17 15l-3-4Z"
-          />
-          <path fill="#ea4335" d="m5 1 12 7-3 3L5 1Z" />
-        </svg>
-        <span>
-          <small>GET IT ON</small>
-          <b>Google Play</b>
-        </span>
-      </a>
-    </div>
-  );
-}
 export default App;
