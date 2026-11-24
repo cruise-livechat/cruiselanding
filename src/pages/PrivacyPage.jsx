@@ -2,10 +2,7 @@ import LegalLayout from "./LegalLayout.jsx";
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout
-      title="Privacy policy"
-      intro="What we collect, why we collect it, and the choices you have."
-    >
+    <LegalLayout title="Privacy policy">
       <p className="info-lede">
         This policy describes how Cruise Chat collects, uses, stores, and shares
         information when you visit our website or use our live chat service. It
