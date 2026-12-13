@@ -133,10 +133,10 @@ export function StoreBadges({ compact = false }) {
       </a>
       <a
         className="store-badge"
-        href="https://play.google.com/store/search?q=Cruise%20Chat&c=apps"
+        href="https://play.google.com/store/apps/details?id=com.cruisethech.chat"
         target="_blank"
         rel="noreferrer"
-        aria-label="Search Cruise Chat on Google Play"
+        aria-label="Download Cruise Chat on Google Play"
       >
         <svg viewBox="0 0 22 24" aria-hidden="true">
           <path
