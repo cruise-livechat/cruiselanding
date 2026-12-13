@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, MessageCircle, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { APP_URL, SUPPORT_EMAIL } from "./site.js";
 
 export function Brand({ href = "/" }) {
   return (
     <a className="brand" href={href} aria-label="Cruise Chat home">
       <span className="brand-mark">
-        <MessageCircle size={18} strokeWidth={2.5} />
+        <img src="/icon.svg" alt="" />
       </span>
       <span>
         cruise<span className="brand-light">chat</span>

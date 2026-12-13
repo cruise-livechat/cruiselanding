@@ -264,7 +264,7 @@ function Landing() {
             <div className="dash-top">
               <div className="dash-brand">
                 <span className="mini-mark">
-                  <MessageCircle size={15} />
+                <img src="/icon.svg" alt="" />
                 </span>{" "}
                 Cruisechat
               </div>
