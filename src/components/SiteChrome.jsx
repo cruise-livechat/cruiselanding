@@ -56,6 +56,17 @@ export function SiteNav({ links, active, dark, onToggleTheme, brandHref }) {
             {label}
           </a>
         ))}
+        <a
+          href="/contact"
+          aria-current={
+            window.location.pathname.replace(/\/+$/, "") === "/contact"
+              ? "page"
+              : undefined
+          }
+          onClick={() => setMenuOpen(false)}
+        >
+          Contact
+        </a>
       </div>
       <div className="nav-actions">
         <StoreBadges compact />
@@ -80,6 +91,7 @@ export function SiteNav({ links, active, dark, onToggleTheme, brandHref }) {
 }
 
 const LEGAL_LINKS = [
+  ["/contact", "Contact"],
   ["/terms", "Terms"],
   ["/privacy", "Privacy"],
   ["/delete-account", "Delete account"],

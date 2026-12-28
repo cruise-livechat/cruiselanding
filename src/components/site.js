@@ -10,9 +10,9 @@ export const prefersReducedMotion = () =>
 export function useStoredTheme() {
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem("cruise-theme") !== "light";
+      return localStorage.getItem("cruise-theme") === "dark";
     } catch {
-      return true;
+      return false;
     }
   });
   useEffect(() => {

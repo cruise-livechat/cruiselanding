@@ -27,6 +27,7 @@ import {
 import TermsPage from "./pages/TermsPage.jsx";
 import PrivacyPage from "./pages/PrivacyPage.jsx";
 import DeleteAccountPage from "./pages/DeleteAccountPage.jsx";
+import ContactPage from "./pages/ContactPage.jsx";
 const features = [
   {
     icon: Eye,
@@ -73,7 +74,12 @@ const SECTIONS = [
   ["onboarding-title", "Getting started"],
   ["stories", "For your team"],
 ];
-const HERO_WORDS = ["momentum.", "timing.", "answers.", "company."];
+const HERO_WORDS = [
+  "move things forward.",
+  "earn another visit.",
+  "make someone’s day.",
+  "build real trust.",
+];
 const HERO_REPLY = "I have a quick question…";
 
 function App() {
@@ -81,6 +87,7 @@ function App() {
   if (path === "/terms") return <TermsPage />;
   if (path === "/privacy") return <PrivacyPage />;
   if (path === "/delete-account") return <DeleteAccountPage />;
+  if (path === "/contact") return <ContactPage />;
   return <Landing />;
 }
 
@@ -211,13 +218,12 @@ function Landing() {
       <section className="hero wrap" id="top">
         <div className="hero-copy">
           <div className="eyebrow">
-            <i /> THE LIVE CHAT THAT GETS IT
+            <i /> LIVE CHAT, WITH A HUMAN TOUCH
           </div>
-          <h1 aria-label="Good chats. Great momentum.">
+          <h1 aria-label={`A quick hello can ${HERO_WORDS[word]}`}>
             <span aria-hidden="true">
-              Good chats.
+              A quick hello can
               <br />
-              Great{" "}
               <em className="word-swap">
                 {HERO_WORDS.map((w, i) => (
                   <span key={w} className={i === word ? "on" : undefined}>
@@ -228,27 +234,21 @@ function Landing() {
             </span>
           </h1>
           <p className="hero-lede">
-            Your visitors have questions. Your team has answers. Cruise brings
-            them together, right when it matters.
+            Give every visitor the context to get a thoughtful answer, right
+            when a conversation could make a difference.
           </p>
           <div className="hero-actions">
             <a className="button" href={APP_URL}>
-              Start a conversation <ArrowUpRight size={15} />
+              Start your workspace <ArrowUpRight size={15} />
             </a>
             <a className="text-link" href="#why">
-              Take a look around <ArrowDown size={14} />
+              See how Cruise works <ArrowDown size={14} />
             </a>
           </div>
           <StoreBadges />
           <div className="proof">
-            <div className="avatar-stack">
-              <b>J</b>
-              <b>M</b>
-              <b>A</b>
-              <b>+</b>
-            </div>
-            <span>
-              Small teams. Big <strong>“we’ve got you.”</strong>
+            <span className="proof-status">
+              <i /> SMALL TEAMS, BETTER CONVERSATIONS
             </span>
           </div>
         </div>
@@ -264,7 +264,7 @@ function Landing() {
             <div className="dash-top">
               <div className="dash-brand">
                 <span className="mini-mark">
-                <img src="/icon.svg" alt="" />
+                  <img src="/icon.svg" alt="" />
                 </span>{" "}
                 Cruisechat
               </div>
@@ -381,11 +381,22 @@ function Landing() {
           <span>MADE FOR REAL PEOPLE</span>
         </div>
       </section>
-      <section className="ticker">
+      <section className="promise-strip wrap" aria-label="Cruise Chat benefits">
+        <div className="promise-intro">
+          <span>GOOD SERVICE STARTS WITH</span>
+          <b>being there.</b>
+        </div>
         <div>
-          GOOD CONVERSATIONS MOVE BUSINESS <Sparkles size={14} /> GOOD
-          CONVERSATIONS MOVE BUSINESS <Sparkles size={14} /> GOOD CONVERSATIONS
-          MOVE BUSINESS <Sparkles size={14} />
+          <Eye size={18} />
+          <b>Know who’s visiting</b>
+        </div>
+        <div>
+          <Inbox size={18} />
+          <b>Keep chats together</b>
+        </div>
+        <div>
+          <MessageCircle size={18} />
+          <b>Reply like a human</b>
         </div>
       </section>
       <section className="steps-section wrap reveal" aria-labelledby="steps-title">
@@ -477,16 +488,17 @@ function Landing() {
         <div className="section-label">01 / THE GOOD STUFF</div>
         <div className="intro-copy">
           <h2>
-            People don’t want
+            A little attention
             <br />
-            another <em>form.</em>
+            goes a <em>long way.</em>
           </h2>
           <p>
-            They want a real person, a useful answer, and a reason to stick
-            around. Cruise makes that easy — for them and for you.
+            When someone lands on your site, the right conversation can turn a
+            question into confidence. Cruise helps your team notice the moment
+            and respond with the context to make it count.
           </p>
-          <a href={APP_URL} className="under-link">
-            Meet your new inbox <ArrowUpRight size={14} />
+          <a href="#features" className="under-link">
+            Find your team’s rhythm <ArrowUpRight size={14} />
           </a>
         </div>
         <div className="intro-stamp">
@@ -570,7 +582,7 @@ function Landing() {
             </h2>
             <p>
               Something else on your mind?{" "}
-              <a href="mailto:support@cruisechat.com">
+              <a href="/contact">
                 Talk to our team <ArrowUpRight size={14} />
               </a>
             </p>
@@ -609,11 +621,8 @@ function Landing() {
                 Where can I get help?<span>+</span>
               </summary>
               <p>
-                Email{" "}
-                <a href="mailto:support@cruisechat.com">
-                  support@cruisechat.com
-                </a>{" "}
-                and our team can help with your questions.
+                Visit our <a href="/contact">contact page</a> to send a message
+                to our team.
               </p>
             </details>
           </div>
