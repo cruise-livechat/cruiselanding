@@ -15,7 +15,7 @@ export default function TermsPage() {
         You must provide accurate account information and keep it reasonably up
         to date. You are responsible for safeguarding your sign-in credentials
         and for activity that occurs through your account. Notify us promptly at{" "}
-        <a href="mailto:support@cruisechat.com">support@cruisechat.com</a> if
+        <a href="mailto:support@cruisethech.chat">support@cruisethech.chat</a> if
         you suspect unauthorized access. We may ask you to verify account
         ownership before making account changes or responding to support
         requests.
@@ -115,7 +115,7 @@ export default function TermsPage() {
       <h2>Contact</h2>
       <p>
         Questions about these terms can be sent to{" "}
-        <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>.
+        <a href="mailto:support@cruisethech.chat">support@cruisethech.chat</a>.
       </p>
     </LegalLayout>
   );

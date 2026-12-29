@@ -93,7 +93,7 @@ export default function PrivacyPage() {
         We may update this policy as the service changes. We will post the
         revised version here and update the date below. For privacy questions or
         requests, email{" "}
-        <a href="mailto:support@cruisechat.com">support@cruisechat.com</a>.
+        <a href="mailto:support@cruisethech.chat">support@cruisethech.chat</a>.
       </p>
     </LegalLayout>
   );

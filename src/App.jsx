@@ -7,7 +7,6 @@ import {
   Clock3,
   Ellipsis,
   Eye,
-  HeartHandshake,
   Inbox,
   MessageCircle,
   Monitor,
@@ -15,7 +14,6 @@ import {
   Sparkles,
   Users,
   X,
-  Zap,
 } from "lucide-react";
 import "./App.css";
 import { SiteFooter, SiteNav, StoreBadges } from "./components/SiteChrome.jsx";
@@ -28,21 +26,30 @@ import TermsPage from "./pages/TermsPage.jsx";
 import PrivacyPage from "./pages/PrivacyPage.jsx";
 import DeleteAccountPage from "./pages/DeleteAccountPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
-const features = [
+const appFeatures = [
   {
-    icon: Eye,
-    title: "See the whole story",
-    text: "Know who’s on your site, what they’re looking at, and where they need a hand.",
+    image: "/homecc.jpg",
+    alt: "Cruise Chat home screen with a workspace overview and conversation activity",
+    eyebrow: "YOUR WORKSPACE, AT A GLANCE",
+    title: "Know what needs you",
+    text: "See open conversations, current visitors, and chat activity as soon as you open the app.",
+    points: ["Live workspace overview", "Quick access to your team tools"],
   },
   {
-    icon: Zap,
-    title: "Jump in at the right moment",
-    text: "Turn a curious visit into a real conversation with a little well-timed help.",
+    image: "/inboxcc.jpg",
+    alt: "Cruise Chat inbox screen listing customer conversations",
+    eyebrow: "EVERY CHAT IN ONE INBOX",
+    title: "Pick up the conversation",
+    text: "Move between open, pending, and closed chats, reply from anywhere, and use saved replies for common questions.",
+    points: ["Open, pending, and closed chats", "Saved replies for faster answers"],
   },
   {
-    icon: HeartHandshake,
-    title: "Keep every reply human",
-    text: "One tidy inbox for your team, with context that makes every answer feel personal.",
+    image: "/visitoorcc.jpg",
+    alt: "Cruise Chat live visitors screen with visitor activity and profiles",
+    eyebrow: "LIVE VISITOR ACTIVITY",
+    title: "Say hello with context",
+    text: "See who is browsing and open visitor details before you reach out, so every hello feels relevant.",
+    points: ["See who is online now", "Check visitor details and activity"],
   },
 ];
 const ONBOARDING = [
@@ -436,54 +443,6 @@ function Landing() {
           </article>
         </div>
       </section>
-      <section className="product-tour reveal" aria-labelledby="tour-title">
-        <div className="wrap product-tour-inner">
-          <div className="product-copy">
-            <div className="section-label">
-              A CLEAR VIEW OF EVERY CONVERSATION
-            </div>
-            <h2 id="tour-title">
-              Your whole chat operation,
-              <br />
-              <em>in one place.</em>
-            </h2>
-            <p>
-              Keep an eye on visitors, open conversations, and team response
-              times from a dashboard made to help you act quickly.
-            </p>
-            <ul className="tour-points">
-              <li>
-                <Monitor size={17} /> See what is happening across your
-                workspace
-              </li>
-              <li>
-                <Inbox size={17} /> Pick up open conversations without losing
-                context
-              </li>
-              <li>
-                <ChartNoAxesColumn size={17} /> Understand how your team is
-                responding
-              </li>
-            </ul>
-            <a className="button" href={APP_URL}>
-              Explore the workspace <ArrowUpRight size={16} />
-            </a>
-          </div>
-          <figure className="product-image-frame">
-            <img
-              src="/cruisechat.png"
-              alt="Cruise Chat monitoring dashboard showing visitors, conversations, and response metrics"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>
-                <i /> LIVE WORKSPACE
-              </span>
-              <span>MONITORING / OVERVIEW</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
       <section className="intro wrap reveal" id="why">
         <div className="section-label">01 / THE GOOD STUFF</div>
         <div className="intro-copy">
@@ -513,32 +472,38 @@ function Landing() {
           <small>ALWAYS</small>
         </div>
       </section>
-      <section className="features-section reveal" id="features">
+      <section className="features-section reveal" id="features" aria-labelledby="features-title">
         <div className="wrap features-inner">
-          <div className="section-label">02 / BUILT FOR THE MOMENT</div>
-          <h2>
-            Small touches.
-            <br />
-            <em>Big difference.</em>
-          </h2>
-          <div className="feature-grid">
-            {features.map((f, i) => (
-              <article className="feature-card" key={f.title}>
-                <span className="feature-num">0{i + 1}</span>
-                <div className="feature-icon">
-                  <f.icon size={23} strokeWidth={1.7} />
+          <div className="section-label">02 / CRUISECHAT ON YOUR PHONE</div>
+          <div className="feature-heading">
+            <h2 id="features-title">
+              A better inbox,
+              <br />
+              <em>wherever you are.</em>
+            </h2>
+            <p>Keep your workspace close, catch the next message, and know who is browsing—all from the Cruisechat app.</p>
+          </div>
+          <div className="app-feature-grid">
+            {appFeatures.map((feature, i) => (
+              <article className="app-feature-card" key={feature.title}>
+                <div className="app-screen-wrap">
+                  <img src={feature.image} alt={feature.alt} loading="lazy" />
+                  <span className="app-screen-number">0{i + 1}</span>
                 </div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-                <a
-                  href={APP_URL}
-                  aria-label={`Explore ${f.title}`}
-                >
-                  <ArrowUpRight size={16} />
-                </a>
+                <div className="app-feature-copy">
+                  <span className="app-feature-eyebrow">{feature.eyebrow}</span>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                  <ul>
+                    {feature.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>
+          <a className="button feature-download" href={APP_URL}>
+            Get Cruisechat on Google Play <ArrowUpRight size={16} />
+          </a>
         </div>
       </section>
       <section

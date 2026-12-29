@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export const APP_URL = "https://v2.cruisethech.chat/";
-export const SUPPORT_EMAIL = "support@cruisechat.com";
+export const SUPPORT_EMAIL = "support@cruisethech.chat";
 
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
