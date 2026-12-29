@@ -31,6 +31,7 @@ const appFeatures = [
     image: "/homecc.jpg",
     alt: "Cruise Chat home screen with a workspace overview and conversation activity",
     eyebrow: "YOUR WORKSPACE, AT A GLANCE",
+    badge: "2 OPEN CHATS",
     title: "Know what needs you",
     text: "See open conversations, current visitors, and chat activity as soon as you open the app.",
     points: ["Live workspace overview", "Quick access to your team tools"],
@@ -39,6 +40,7 @@ const appFeatures = [
     image: "/inboxcc.jpg",
     alt: "Cruise Chat inbox screen listing customer conversations",
     eyebrow: "EVERY CHAT IN ONE INBOX",
+    badge: "REPLY READY",
     title: "Pick up the conversation",
     text: "Move between open, pending, and closed chats, reply from anywhere, and use saved replies for common questions.",
     points: ["Open, pending, and closed chats", "Saved replies for faster answers"],
@@ -47,6 +49,7 @@ const appFeatures = [
     image: "/visitoorcc.jpg",
     alt: "Cruise Chat live visitors screen with visitor activity and profiles",
     eyebrow: "LIVE VISITOR ACTIVITY",
+    badge: "8 ONLINE NOW",
     title: "Say hello with context",
     text: "See who is browsing and open visitor details before you reach out, so every hello feels relevant.",
     points: ["See who is online now", "Check visitor details and activity"],
@@ -55,23 +58,27 @@ const appFeatures = [
 const ONBOARDING = [
   {
     icon: MessageCircle,
-    title: "Create your workspace",
-    text: "Sign in to Cruise Chat and set up the space where your team will manage conversations.",
+    title: "Create or join a workspace",
+    text: "New to Cruisechat? Create your account and workspace. Already on a team? Sign in and choose your workspace.",
+    tag: "START HERE",
   },
   {
     icon: Settings,
-    title: "Set up your chat",
-    text: "Choose how the chat experience should appear and add the details your visitors need.",
+    title: "Add your website",
+    text: "Add your site in the app, then copy the chat snippet and place it on your website to go live.",
+    tag: "MAKE IT LIVE",
   },
   {
     icon: Users,
     title: "Bring your team in",
-    text: "Invite the people who answer questions and agree on who is watching the inbox.",
+    text: "Invite the people who answer customers and agree on who is keeping an eye on new chats.",
+    tag: "IF YOU HAVE A TEAM",
   },
   {
     icon: Sparkles,
-    title: "Say hello",
-    text: "Keep an eye on visitors, respond with context, and improve as you learn from real chats.",
+    title: "Reply from wherever you are",
+    text: "Pick up a conversation, use a saved reply, or check live visitor details before you say hello.",
+    tag: "YOU’RE READY",
   },
 ];
 
@@ -105,6 +112,7 @@ function Landing() {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const [active, setActive] = useState("");
+  const [activeFeatureIndex, setActiveFeatureIndex] = useState(0);
   const [word, setWord] = useState(0);
   const [typed, setTyped] = useState(prefersReducedMotion() ? HERO_REPLY.length : 0);
 
@@ -177,6 +185,14 @@ function Landing() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const rotateScreens = window.setInterval(() => {
+      setActiveFeatureIndex((index) => (index + 1) % appFeatures.length);
+    }, 3000);
+    return () => window.clearInterval(rotateScreens);
+  }, []);
+
   // hero art drifts a little with the pointer, each layer at its own depth
   const heroArt = useRef(null);
   useEffect(() => {
@@ -212,6 +228,8 @@ function Landing() {
     setChatOpen(!chatOpen);
     setChatSeen(true);
   };
+
+  const activeFeature = appFeatures[activeFeatureIndex];
 
   return (
     <main className={dark ? "site dark" : "site"}>
@@ -474,36 +492,65 @@ function Landing() {
       </section>
       <section className="features-section reveal" id="features" aria-labelledby="features-title">
         <div className="wrap features-inner">
-          <div className="section-label">02 / CRUISECHAT ON YOUR PHONE</div>
-          <div className="feature-heading">
-            <h2 id="features-title">
-              A better inbox,
-              <br />
-              <em>wherever you are.</em>
-            </h2>
-            <p>Keep your workspace close, catch the next message, and know who is browsing—all from the Cruisechat app.</p>
-          </div>
-          <div className="app-feature-grid">
-            {appFeatures.map((feature, i) => (
-              <article className="app-feature-card" key={feature.title}>
-                <div className="app-screen-wrap">
-                  <img src={feature.image} alt={feature.alt} loading="lazy" />
-                  <span className="app-screen-number">0{i + 1}</span>
+          <div className="section-label">02 / THREE VIEWS. ONE CLOSE CONNECTION.</div>
+          <div className="app-showcase">
+            <div className="showcase-copy">
+              <span className="showcase-overline">CRUISECHAT, ON THE GO</span>
+              <h2 id="features-title">Your support desk,<br /><em>in your pocket.</em></h2>
+              <p className="showcase-intro">A quick check-in is all it takes to know what’s happening and what needs a human reply.</p>
+              <div className="showcase-tabs" role="group" aria-label="Choose an app screen">
+                {appFeatures.map((feature, i) => (
+                  <button
+                    className={i === activeFeatureIndex ? "showcase-tab active" : "showcase-tab"}
+                    type="button"
+                    key={feature.title}
+                    aria-pressed={i === activeFeatureIndex}
+                    onClick={() => setActiveFeatureIndex(i)}
+                  >
+                    <span className="showcase-tab-number">0{i + 1}</span>
+                    <span>{feature.title}</span>
+                    <ArrowUpRight size={15} />
+                  </button>
+                ))}
+              </div>
+              <div className="showcase-detail" key={activeFeature.title}>
+                <span className="app-feature-eyebrow">{activeFeature.eyebrow}</span>
+                <p>{activeFeature.text}</p>
+                <div className="showcase-points">
+                  {activeFeature.points.map((point) => <span key={point}><i />{point}</span>)}
                 </div>
-                <div className="app-feature-copy">
-                  <span className="app-feature-eyebrow">{feature.eyebrow}</span>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.text}</p>
-                  <ul>
-                    {feature.points.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
-                </div>
-              </article>
-            ))}
+              </div>
+              <a
+                className="button feature-download"
+                href="https://play.google.com/store/apps/details?id=com.cruisethech.chat"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Download the app <ArrowUpRight size={16} />
+              </a>
+            </div>
+            <div className="showcase-stage" aria-live="polite">
+              <div className="showcase-grid-glow" />
+              <div className="showcase-orbit showcase-orbit-one" />
+              <div className="showcase-orbit showcase-orbit-two" />
+              <div className="showcase-caption"><span><i /> APP PREVIEW</span><b>{activeFeature.badge}</b></div>
+              <div className="showcase-phone" key={activeFeature.image}>
+                <span className="phone-speaker" />
+                <img src={activeFeature.image} alt={activeFeature.alt} />
+              </div>
+              <div className="showcase-float showcase-float-top">
+                <span className="showcase-float-icon"><Eye size={16} /></span>
+                <span><small>LIVE ON YOUR SITE</small><b>Visitors are here</b></span>
+                <i className="showcase-live-dot" />
+              </div>
+              <div className="showcase-float showcase-float-bottom">
+                <span className="showcase-float-icon orange"><MessageCircle size={16} /></span>
+                <span><small>WHEN THEY NEED YOU</small><b>Reply from anywhere</b></span>
+                <ArrowUpRight size={15} />
+              </div>
+              <span className="showcase-stamp">ALWAYS<br />WITH YOU</span>
+            </div>
           </div>
-          <a className="button feature-download" href={APP_URL}>
-            Get Cruisechat on Google Play <ArrowUpRight size={16} />
-          </a>
         </div>
       </section>
       <section
@@ -513,11 +560,10 @@ function Landing() {
         <div className="section-label">GETTING STARTED</div>
         <div className="onboarding-heading">
           <h2 id="onboarding-title">
-            Ready before your next <em>hello.</em>
+            From first setup to <em>first reply.</em>
           </h2>
           <p>
-            Go from a fresh workspace to your first live conversation in a few
-            simple steps.
+            Set up Cruisechat from your phone, or sign in and jump straight into your team’s inbox.
           </p>
         </div>
         <div className="step-stack">
@@ -532,11 +578,15 @@ function Landing() {
                 <p>{step.text}</p>
               </div>
               <span className="stack-tag">
-                Step {i + 1} of {ONBOARDING.length}
+                <span>{step.tag}</span>
+                <b>STEP {i + 1} OF {ONBOARDING.length}</b>
               </span>
             </article>
           ))}
         </div>
+        <p className="onboarding-signin">
+          Already set up? <a href={APP_URL}>Sign in and open your inbox <ArrowUpRight size={14} /></a>
+        </p>
       </section>
       <section className="faq-section reveal" aria-labelledby="faq-title">
         <div className="wrap faq-inner">
