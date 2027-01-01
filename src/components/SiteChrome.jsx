@@ -80,10 +80,10 @@ export function SiteNav({ links, active, dark, onToggleTheme, brandHref }) {
           </span>
         </button>
         <a className="sign-in" href={APP_URL}>
-          Log in
+          Login
         </a>
         <a className="button button-small" href={APP_URL}>
-          Get started <ArrowUpRight size={15} />
+          Start <ArrowUpRight size={15} />
         </a>
       </div>
     </nav>

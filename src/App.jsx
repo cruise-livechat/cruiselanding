@@ -538,17 +538,11 @@ function Landing() {
                 <span className="phone-speaker" />
                 <img src={activeFeature.image} alt={activeFeature.alt} />
               </div>
-              <div className="showcase-float showcase-float-top">
-                <span className="showcase-float-icon"><Eye size={16} /></span>
-                <span><small>LIVE ON YOUR SITE</small><b>Visitors are here</b></span>
-                <i className="showcase-live-dot" />
-              </div>
               <div className="showcase-float showcase-float-bottom">
                 <span className="showcase-float-icon orange"><MessageCircle size={16} /></span>
                 <span><small>WHEN THEY NEED YOU</small><b>Reply from anywhere</b></span>
                 <ArrowUpRight size={15} />
               </div>
-              <span className="showcase-stamp">ALWAYS<br />WITH YOU</span>
             </div>
           </div>
         </div>
@@ -656,8 +650,8 @@ function Landing() {
         <a href={APP_URL} className="button">
           Let’s get talking <ArrowUpRight size={16} />
         </a>
-        <span className="closing-spark">
-          <Sparkles size={92} strokeWidth={1} />
+        <span className="closing-spark closing-brand-watermark" aria-hidden="true">
+          <img className="closing-brand-mark" src="/icon.svg" alt="" />
         </span>
       </section>
       <SiteFooter brandHref="#top" />
